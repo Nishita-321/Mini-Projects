@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>CalC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Scientific calculator">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">C</span>
+          <div>
+            <strong>CalC</strong>
+            <small>Smart everyday calculator</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span class="theme-icon">☾</span>
+          </button>
+          <button class="icon-button history-toggle" id="historyToggle" type="button" aria-label="Open history" title="History">
+            <span>↺</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="mode-row">
+        <button class="scientific-toggle" id="scientificToggle" type="button" aria-expanded="false">
+          <span class="fx-symbol">ƒx</span>
+          <span class="toggle-label">Scientific</span>
+          <span class="toggle-chevron">⌄</span>
+        </button>
+        <div class="mode-tools">
+          <div class="angle-switch" role="group" aria-label="Angle mode">
+            <button type="button" class="angle-option active" data-angle="DEG">DEG</button>
+            <button type="button" class="angle-option" data-angle="RAD">RAD</button>
+          </div>
+          <span class="memory-indicator" id="memoryIndicator">M</span>
+        </div>
+      </div>
+
+      <section class="display" aria-live="polite">
+        <div class="expression" id="expression">0</div>
+        <div class="result" id="result">0</div>
+      </section>
+
+      <div class="keypad" id="keypad">
+        <div class="scientific-keys" id="scientificKeys" aria-hidden="true">
+          <button type="button" data-fn="sin">sin</button>
+          <button type="button" data-fn="cos">cos</button>
+          <button type="button" data-fn="tan">tan</button>
+          <button type="button" data-fn="log">log</button>
+          <button type="button" data-fn="ln">ln</button>
+
+          <button type="button" data-value="(">(</button>
+          <button type="button" data-value=")">)</button>
+          <button type="button" data-action="square">x²</button>
+          <button type="button" data-action="power">xʸ</button>
+          <button type="button" data-action="sqrt">√</button>
+
+          <button type="button" data-value="π">π</button>
+          <button type="button" data-value="e">e</button>
+          <button type="button" data-action="factorial">x!</button>
+          <button type="button" data-action="inverse">1/x</button>
+          <button type="button" data-value="%">%</button>
+
+          <button type="button" data-action="memory-clear">MC</button>
+          <button type="button" data-action="memory-recall">MR</button>
+          <button type="button" data-action="memory-add">M+</button>
+          <button type="button" data-action="memory-subtract">M−</button>
+          <button type="button" data-action="backspace" aria-label="Backspace">⌫</button>
+        </div>
+
+        <div class="basic-keys">
+          <button type="button" class="danger" data-action="clear">AC</button>
+          <button type="button" data-action="sign">+/−</button>
+          <button type="button" data-value="%">%</button>
+          <button type="button" class="operator" data-value="÷">÷</button>
+
+          <button type="button" data-value="7">7</button>
+          <button type="button" data-value="8">8</button>
+          <button type="button" data-value="9">9</button>
+          <button type="button" class="operator" data-value="×">×</button>
+
+          <button type="button" data-value="4">4</button>
+          <button type="button" data-value="5">5</button>
+          <button type="button" data-value="6">6</button>
+          <button type="button" class="operator" data-value="−">−</button>
+
+          <button type="button" data-value="1">1</button>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="3">3</button>
+          <button type="button" class="operator" data-value="+">+</button>
+
+          <button type="button" class="zero" data-value="0">0</button>
+          <button type="button" data-value=".">.</button>
+          <button type="button" class="equals" data-action="equals">=</button>
+        </div>
+      </div>
+      <p class="keyboard-hint">Keyboard input supported · Press Enter to calculate</p>
+    </section>
+
+    <aside class="history-panel" id="historyPanel" aria-label="Calculation history">
+      <div class="history-header">
+        <div>
+          <span class="eyebrow">Your work</span>
+          <h2>History</h2>
+        </div>
+        <button class="icon-button close-history" id="closeHistory" type="button" aria-label="Close history">×</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+      <button class="clear-history" id="clearHistory" type="button">Clear history</button>
+    </aside>
+  </main>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

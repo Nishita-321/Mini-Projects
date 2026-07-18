@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1eb">
+  <title>Daylist — Make today count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decor" aria-hidden="true">
+    <span class="decor decor-check">✓</span>
+    <span class="decor decor-spark">✦</span>
+    <span class="decor decor-plus">+</span>
+    <span class="decor decor-ring"></span>
+    <span class="decor decor-dots"></span>
+    <span class="decor decor-wave">∿</span>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daylist home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        daylist
+      </a>
+      <div class="topbar-tools">
+        <p class="date" id="todayDate"></p>
+        <button class="history-toggle" id="historyToggle" type="button" aria-expanded="false" aria-controls="historyPopover">
+          <span class="calendar-icon" aria-hidden="true"></span>
+          History
+        </button>
+      </div>
+
+      <aside class="history-popover" id="historyPopover" aria-label="Last 7 days history" hidden>
+        <div class="history-header">
+          <div>
+            <p class="history-eyebrow">ACTIVITY</p>
+            <h2>Last 7 days</h2>
+          </div>
+          <button class="history-close" id="historyClose" type="button" aria-label="Close history">×</button>
+        </div>
+        <div class="history-calendar" id="historyCalendar" aria-label="Choose a day"></div>
+        <p class="history-selected-date" id="historySelectedDate"></p>
+        <ul class="history-list" id="historyList" aria-live="polite"></ul>
+        <div class="history-empty" id="historyEmpty" hidden>
+          <span aria-hidden="true">✓</span>
+          <p>No tasks completed on this day.</p>
+        </div>
+      </aside>
+    </header>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">YOUR DAILY FOCUS</p>
+      <h1 id="pageTitle">Make today <em>count.</em></h1>
+      <p class="intro">A quiet space for the things that matter.</p>
+    </section>
+
+    <section class="task-card" aria-label="To-do list">
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Add a new task</label>
+        <span class="add-icon" aria-hidden="true">+</span>
+        <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off" required>
+        <button type="submit">Add task <span aria-hidden="true">↗</span></button>
+      </form>
+
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <label class="sr-only" for="searchInput">Search tasks</label>
+        <input id="searchInput" type="search" placeholder="Search your tasks..." autocomplete="off">
+        <button id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="active">Active</button>
+          <button class="filter" type="button" data-filter="completed">Completed</button>
+          <button class="filter" type="button" data-filter="deleted">Trash</button>
+        </div>
+        <div class="toolbar-actions">
+          <label class="sort-control" id="sortControl" for="sortSelect">
+            <span class="sr-only">Sort tasks</span>
+            <select id="sortSelect" aria-label="Sort tasks by completion">
+              <option value="default">Custom order</option>
+              <option value="active-first">Active first</option>
+              <option value="completed-first">Completed first</option>
+            </select>
+          </label>
+          <button class="clear-button" id="clearCompleted" type="button" hidden>Clear completed</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon" aria-hidden="true">✓</span>
+        <h2>All clear.</h2>
+        <p>Add a task and make a little progress.</p>
+      </div>
+
+      <footer class="list-footer">
+        <p><strong id="remainingCount">0</strong> <span id="remainingLabel">tasks</span> left</p>
+        <div class="progress-track" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+        <p id="progressText">0% complete</p>
+      </footer>
+    </section>
+
+    <p class="quote">“Small steps, every day.”</p>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task-item" draggable="true">
+      <span class="drag-handle" aria-label="Drag to reorder" title="Drag to reorder">⠿</span>
+      <button class="check-button" type="button" aria-label="Mark task complete">
+        <span aria-hidden="true">✓</span>
+      </button>
+      <div class="task-content">
+        <p class="task-text"></p>
+        <input class="edit-input" type="text" maxlength="120" aria-label="Edit task">
+      </div>
+      <div class="task-actions">
+        <button class="edit-button" type="button" aria-label="Edit task">
+          <span aria-hidden="true">✎</span>
+        </button>
+        <button class="delete-button" type="button" aria-label="Delete task">
+          <span aria-hidden="true">×</span>
+        </button>
+        <button class="restore-button" type="button" aria-label="Restore task">Restore</button>
+        <button class="permanent-delete-button" type="button" aria-label="Permanently delete task">Delete forever</button>
+      </div>
+    </li>
+  </template>
+
+  <template id="historyTemplate">
+    <li class="task-item history-item">
+      <span class="history-check" aria-hidden="true">✓</span>
+      <div class="task-content">
+        <p class="task-text"></p>
+        <p class="history-date"></p>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
