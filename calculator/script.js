@@ -380,7 +380,8 @@ document.getElementById("themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("light");
   const isLight = document.body.classList.contains("light");
   document.querySelector(".theme-icon").textContent = isLight ? "☀" : "☾";
-  localStorage.setItem("novacalc-theme", isLight ? "light" : "dark");
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f6eee5" : "#050505";
+  localStorage.setItem("calc-theme", isLight ? "light" : "dark");
 });
 
 document.getElementById("historyToggle").addEventListener("click", () => toggleHistory(true));
@@ -402,10 +403,10 @@ document.addEventListener("keydown", event => {
   }
 });
 
-if (localStorage.getItem("novacalc-theme") === "light") {
-  document.body.classList.add("light");
-  document.querySelector(".theme-icon").textContent = "☀";
-}
+const isLightTheme = localStorage.getItem("calc-theme") !== "dark";
+document.body.classList.toggle("light", isLightTheme);
+document.querySelector(".theme-icon").textContent = isLightTheme ? "☀" : "☾";
+document.querySelector('meta[name="theme-color"]').content = isLightTheme ? "#f6eee5" : "#050505";
 
 saveMemory();
 renderHistory();
